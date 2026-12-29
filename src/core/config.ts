@@ -1,0 +1,4 @@
+import {readiness as evaluate,metrics as summarize,type Row} from './model'
+export const readiness=(row:Row,requireDhcp=localStorage.getItem('rm-dhcp')==='true')=>evaluate(row,requireDhcp)
+export const metrics=(rows:Row[],requireDhcp=localStorage.getItem('rm-dhcp')==='true')=>summarize(rows,requireDhcp)
+export function reasonText(reason:string,ar:boolean){if(!ar)return reason;return ({'No inspection evidence':'لا يوجد دليل فحص مسجل','Missing evidence':'بيانات الفحص غير مكتملة','Invalid inspection date':'تاريخ الفحص غير صالح','Software version mismatch':'الإصدار المثبت لا يطابق الإصدار المطلوب','Network criteria not met':'إعدادات الشبكة لا تحقق شروط الفحص','Version and local network criteria match; not final approval':'الإصدار والشبكة مطابقان للشروط؛ لا يمثل اعتمادًا نهائيًا'} as Record<string,string>)[reason]||reason}

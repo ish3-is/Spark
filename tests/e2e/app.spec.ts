@@ -1,0 +1,15 @@
+import {test,expect} from '@playwright/test'
+test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.setItem('rm-space','demo'))})
+test('navigation, persistence, language, theme and CRUD',async({page})=>{
+ await page.goto('');await expect(page.getByRole('heading',{name:'نظرة عامة',exact:true})).toBeVisible()
+ await page.getByRole('button',{name:'EN',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('dir','ltr')
+ await page.getByRole('button',{name:'Toggle theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+ await page.goto('#buildings');await page.getByRole('button',{name:'Add record',exact:true}).click()
+ await page.getByLabel('Code',{exact:true}).fill('TEST99');await page.getByLabel('Name',{exact:true}).fill('Test building')
+ await page.getByRole('button',{name:'Save record'}).click();await expect(page.getByRole('button',{name:'TEST99 Test building'})).toBeVisible()
+ await page.reload();await expect(page.getByRole('button',{name:'TEST99 Test building'})).toBeVisible()
+ await page.getByRole('button',{name:'Add record',exact:true}).click();await page.getByLabel('Code',{exact:true}).fill('TEST99');await page.getByRole('button',{name:'Save record'}).click();await expect(page.getByRole('status')).toContainText('Duplicate');await page.getByRole('button',{name:'Close',exact:true}).click()
+ await page.goto('#reports');await expect(page.locator('#report')).toContainText('Executive report')
+ await page.goto('#data');const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Full JSON backup'}).click();const download=await downloadPromise;expect(download.suggestedFilename()).toContain('readiness-demo')
+})
+test('responsive layouts and console',async({page})=>{const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));for(const [width,height] of [[1920,1080],[1440,900],[1366,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});await page.goto('');await expect(page.locator('h1')).toBeVisible();await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);await page.screenshot({path:`deliverables/screenshots/overview-${width}.png`,fullPage:true})}expect(errors).toEqual([])})
