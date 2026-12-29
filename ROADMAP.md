@@ -1,3 +1,5 @@
-# Remaining acceptance work
-Complete extended workflow tests and offline production verification. Review large Arabic PDF output visually. Finish Wasl PDF attachments and release archive. Verify GitHub permissions, push, Pages configuration and live deployment.
-Further product work: richer task timelines, organization settings, configurable per-operation rules, more distinct executive report layouts and comprehensive accessibility focus management. These are not claimed complete.
+# Release 1.0.0
+
+Local-first infrastructure inventory, readiness evidence, report printing and read-only PowerShell integration.
+
+Future enhancements: central authorized storage and authentication, per-operation custom assessment policies, richer task timelines, specialized report templates, and broader assistive-technology testing. No centralized security or institutional approval is claimed.

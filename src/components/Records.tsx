@@ -6,7 +6,8 @@ import {Plus,Search,Download,Pencil,Trash2,X} from 'lucide-react'
 import {type Shared} from '../App'
 import {blank,type Kind,type Row} from '../core/model'
 import {csv,download,xlsx} from '../core/files'
-import {Badge,labels,date} from './UI'
+import {Badge} from './UI'
+import {labels,date} from '../core/format'
 export function Records({data,ar,commit,notify,kind,scope,initialStatus}:Shared&{kind:Kind;scope:Row[];initialStatus:string}){const [edit,setEdit]=useState<Row|null>(null),[query,setQuery]=useState(''),[status,setStatus]=useState(initialStatus),[reverse,setReverse]=useState(false),[board,setBoard]=useState(false),[bulk,setBulk]=useState('');const t=(a:string,e:string)=>ar?a:e,rows=data.rows;const visible=scope.filter(r=>r.kind===kind&&`${r.code} ${r.name} ${r.hostname}`.toLowerCase().includes(query.toLowerCase())&&(!status||(kind==='devices'?readiness(r,localStorage.getItem('rm-dhcp')==='true').state:r.status)===status)).sort((a,b)=>reverse?b.code.localeCompare(a.code):a.code.localeCompare(b.code));
  async function save(){if(!edit)return;try{let item={...edit,history:[...edit.history,`${new Date().toISOString()} · ${edit.status} · ${edit.installed} · ${edit.network}`]};if(item.kind==='devices'&&!item.code){const p=rows.find(r=>r.id===item.parent);item={...item,code:`${p?.code}-PC${String(rows.filter(r=>r.parent===item.parent).length+1).padStart(2,'0')}`}}if(rows.some(r=>r.id===item.id&&r.status==='Done')&&!confirm(t('تعديل إنجاز مكتمل؟','Modify a completed achievement?')))return;await commit([...rows.filter(r=>r.id!==item.id),item],'Save',item.code);setEdit(null)}catch(e){notify(String(e))}}
  async function remove(r:Row){if(rows.some(x=>x.parent===r.id||x.linkedIds?.includes(r.id))){notify(t('انقل أو احذف السجلات التابعة أولًا','Remove dependent records first'));return}if(confirm(t(`حذف ${r.code}؟`,`Delete ${r.code}?`)))try{await commit(rows.filter(x=>x.id!==r.id),'Delete',r.code)}catch(e){notify(String(e))}}
