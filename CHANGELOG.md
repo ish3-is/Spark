@@ -1,3 +1,7 @@
 # Changelog
-## 0.1.0 — development
-Added local workspaces, hierarchy CRUD, readiness classification, deployment/issue/task records, import/export, report preview and A4 printing, local read-only PowerShell inspection, bilingual navigation and themes.
+
+## 1.0.0
+
+Release of the local-first workspace, validated inventory hierarchy, reported deployment records, evidence-based readiness engine, import/export and backup/restore, Arabic/English UI, themes, independent A4 report printing, and read-only PowerShell tool. Added automated checks and GitHub Pages workflow.
+
+Institutional authentication, shared database and central audit guarantees are outside this release.
